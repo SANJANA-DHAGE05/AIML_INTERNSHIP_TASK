@@ -1,0 +1,88 @@
+Freshservice API Documentation Snippets
+
+---
+
+Create a Ticket:
+
+To create a ticket, use the following curl command:
+curl -v -u your_api_key:X -H "Content-Type: application/json" -X POST \
+-d '{ "email": "example@example.com", "subject": "Sample ticket", "description": "Details about the issue", "status": 2, "priority": 1 }' \
+"https://yourdomain.freshservice.com/api/v2/tickets"
+
+Parameters:
+- email: Requester's email address.
+- subject: Subject of the ticket.
+- description: Detailed description of the issue.
+- status: Ticket status code (2 means Open).
+- priority: Priority level (1 means Low priority).
+Replace "your_api_key" with your actual Freshservice API key and "yourdomain" with your Freshservice domain.
+
+---
+
+Update a Ticket:
+
+To update a ticket’s fields (for example, status or type), use:
+curl -v -u your_api_key:X -H "Content-Type: application/json" -X PUT \
+-d '{ "status": 3, "priority": 2, "type": "Incident" }' \
+"https://yourdomain.freshservice.com/api/v2/tickets/1"
+
+- "status": 3 (Pending), 4 (Resolved), etc.
+- "priority": 2 (Medium), etc.
+- Replace the ticket ID and domain with your own.
+
+---
+
+Add a Note to a Ticket:
+
+To add a (private/public) note/comment to a ticket:
+curl -v -u your_api_key:X -H "Content-Type: application/json" -X POST \
+-d '{ "body": "This is a comment or note.", "private": true }' \
+"https://yourdomain.freshservice.com/api/v2/tickets/1/notes"
+
+- "private": true for private notes, false for public notes.
+- Use your actual domain and ticket ID.
+
+---
+
+List All Tickets:
+
+To get a list of all tickets:
+curl -v -u your_api_key:X -H "Content-Type: application/json" -X GET \
+"https://yourdomain.freshservice.com/api/v2/tickets"
+
+- Optional: Add ?page=2&per_page=50 for pagination.
+- Replace domain with your own.
+
+---
+
+Add Attachment to a Ticket (New Ticket):
+
+To add an attachment when creating a ticket:
+curl -v -u your_api_key:X -F 'attachments[]=@/path/to/file.jpg' \
+-F 'subject=Support Needed...' \
+-F 'description=See attached file' \
+-F '[email protected]' \
+-F 'priority=1' \
+-F 'status=2' \
+-X POST "https://yourdomain.freshservice.com/api/v2/tickets"
+
+---
+
+Add Attachment to an Existing Ticket’s Note:
+
+curl -v -u your_api_key:X \
+-F "attachments[]=@/path/to/file.jpg" \
+-F "body=See attached file" \
+-F "private=false" \
+-X POST "https://yourdomain.freshservice.com/api/v2/tickets/1/notes"
+
+---
+
+Delete a Ticket:
+
+To delete a ticket:
+curl -v -u your_api_key:X -X DELETE \
+"https://yourdomain.freshservice.com/api/v2/tickets/1"
+
+
+---
